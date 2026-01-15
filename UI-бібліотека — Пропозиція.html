@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)http://127.0.0.1:5500/ui-library-proposal.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI-бібліотека — Пропозиція</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./UI-бібліотека — Пропозиція_files/css2" rel="stylesheet">
+    <style>
+        :root {
+            /* NW-Front Color Palette */
+            --black: #000000;
+            --jet: #1a1a18;
+            --gray-500: #334155;
+            --gray-400: #64748B;
+            --gray-300: #CBD5E1;
+            --gray-200: #E2E8F0;
+            --gray-100: #F2F2F5;
+            --gray-50: #F6F6F9;
+            --white: #ffffff;
+            
+            /* Brand Colors */
+            --red: #DA291C;
+            --red-light: #EC948D;
+            --green: #2EBA77;
+            --orange: #FF9A01;
+            --powder-blue: #B5E3D8;
+            --teal: #8FE2B0;
+            --aqua: #BDD6E6;
+            --sea: #E2EEF5;
+            --purple: #E2E3FB;
+            --shaped: #E0F5EB;
+            --rejected: #FFCDC9;
+            --partially: #FFF0D9;
+            
+            /* Semantic */
+            --primary: var(--red);
+            --success: var(--green);
+            --warning: var(--orange);
+            --bg: var(--gray-50);
+            --card-bg: var(--white);
+            --text: var(--black);
+            --text-muted: var(--jet);
+            --border: var(--gray-200);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            font-size: 16px;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header - NW-Front Style */
+        .doc-header {
+            background: var(--white);
+            padding: 40px;
+            margin-bottom: 24px;
+            border-radius: var(--radius);
+        }
+
+        .doc-header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .doc-header__logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doc-header__logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--red);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc-header__logo-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--white);
+        }
+
+        .doc-header__logo-text {
+            font-size: 24px;
+            line-height: 130%;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .doc-header__meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .doc-header__badge {
+            padding: 6px 12px;
+            background: var(--shaped);
+            color: var(--green);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .doc-header__date {
+            font-size: 14px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .doc-header__title-section {
+            margin-bottom: 16px;
+        }
+
+        .doc-header__page-title {
+            font-size: 24px;
+            line-height: 30px;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .doc-header__page-subtitle {
+            font-size: 36px;
+            line-height: 40px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+
+        .doc-header__description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--jet);
+            max-width: 800px;
+        }
+
+        .doc-header__audience {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .doc-header__audience-label {
+            font-size: 14px;
+            color: var(--jet);
+        }
+
+        .doc-header__audience-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .doc-header__audience-tag {
+            padding: 4px 12px;
+            background: var(--gray-200);
+            color: var(--jet);
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .doc-header {
+                padding: 24px 16px;
+            }
+            .doc-header__top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .doc-header__page-subtitle {
+                font-size: 24px;
+                line-height: 30px;
+            }
+            .doc-header__page-title {
+                font-size: 16px;
+            }
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            color: var(--jet);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 .icon {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1.25rem 0 0.5rem;
+            color: var(--jet);
+        }
+
+        .section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            color: var(--jet);
+        }
+
+        p {
+            margin-bottom: 0.5rem;
+            color: var(--jet);
+            font-size: 1rem;
+        }
+
+        ul, ol {
+            padding-left: 1.25rem;
+            margin: 0.5rem 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--jet);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        li strong {
+            color: var(--jet);
+        }
+
+        code {
+            background: var(--gray-100);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: var(--jet);
+            font-family: 'SF Mono', 'Consolas', monospace;
+        }
+
+        .highlight-box {
+            background: var(--sea);
+            border-left: 3px solid var(--aqua);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--jet);
+        }
+
+        .highlight-box strong {
+            color: var(--jet);
+        }
+
+        .highlight-box.success {
+            background: var(--shaped);
+            border-left-color: var(--green);
+        }
+
+        .highlight-box.warning {
+            background: var(--partially);
+            border-left-color: var(--orange);
+        }
+
+        .highlight-box.info {
+            background: var(--purple);
+            border-left-color: #6987EB;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+        }
+
+        .card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--jet);
+            margin-bottom: 0.4rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h4 .card-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .card p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+            color: var(--jet);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--jet);
+            color: var(--white);
+            margin-right: 0.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .badge.outline {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-500);
+        }
+
+        .badge.success {
+            background: var(--green);
+        }
+
+        .badge.red {
+            background: var(--red);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.25rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--gray-200);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--red);
+        }
+
+        .timeline-item strong {
+            display: block;
+            margin-bottom: 0.15rem;
+            color: var(--jet);
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            margin: 0;
+            color: var(--jet);
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            min-width: 110px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--jet);
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        a {
+            color: var(--red);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Folder Tree Styles - NW Style */
+        .folder-tree {
+            font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            background: var(--jet);
+            color: var(--gray-200);
+            padding: 1.25rem 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .tree-section {
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .tree-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .tree-section-title {
+            color: var(--powder-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.5rem;
+            background: rgba(181, 227, 216, 0.1);
+            border-radius: 4px;
+            border: none;
+        }
+
+        .tree-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tree-list ul {
+            list-style: none;
+            padding-left: 1.25rem;
+            margin: 0.25rem 0;
+            position: relative;
+            border-left: 1px solid rgba(255,255,255,0.12);
+            margin-left: 0.5rem;
+        }
+
+        .tree-list ul::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0.5rem;
+            width: 1px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .tree-list li {
+            position: relative;
+            padding: 0.15rem 0 0.15rem 0.75rem;
+            color: var(--gray-200);
+            margin: 0;
+        }
+
+        .tree-list ul li::before {
+            content: '';
+            position: absolute;
+            left: -0.75rem;
+            top: 0.65rem;
+            width: 0.5rem;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .folder-name {
+            color: #60a5fa;
+            font-weight: 500;
+        }
+
+        .file-name {
+            color: var(--gray-300);
+        }
+
+        .file-name.vue {
+            color: var(--teal);
+        }
+
+        .file-name.ts {
+            color: #60a5fa;
+        }
+
+        .tree-comment {
+            color: #9ca3af;
+            font-style: italic;
+            font-size: 0.78rem;
+            margin-left: 0.75rem;
+        }
+
+        .tree-icon {
+            display: inline-block;
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        .process-steps {
+            counter-reset: step;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step::before {
+            counter-increment: step;
+            content: counter(step);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            background: var(--red);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .process-step-content strong {
+            display: block;
+            margin-bottom: 0.15rem;
+            color: var(--jet);
+            font-weight: 600;
+        }
+
+        .process-step-content p {
+            margin: 0;
+            color: var(--jet);
+            font-size: 0.95rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            header h1 {
+                font-size: 1.35rem;
+            }
+            .section {
+                padding: 1rem 1.25rem;
+            }
+            .stat {
+                min-width: 90px;
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* Icon SVG styles */
+        .svg-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Print / PDF styles */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm 18mm 18mm 18mm;
+            }
+
+            @page :first {
+                margin-top: 12mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            body {
+                padding: 0;
+                background: white;
+                font-size: 11pt;
+                line-height: 1.55;
+                font-weight: 400;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            /* ===== HEADER ===== */
+            .doc-header {
+                padding: 28px 32px;
+                margin-bottom: 20px;
+                border: none;
+                box-shadow: none;
+                background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+                border-bottom: 3px solid var(--red);
+                page-break-after: avoid;
+            }
+
+            .doc-header__top {
+                margin-bottom: 20px;
+                padding-bottom: 16px;
+            }
+
+            .doc-header__page-subtitle {
+                font-size: 22pt;
+                line-height: 1.25;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                color: var(--black);
+            }
+
+            .doc-header__page-title {
+                font-size: 13pt;
+                font-weight: 500;
+                color: var(--gray-500);
+                margin-bottom: 6px;
+            }
+
+            .doc-header__description {
+                font-size: 11pt;
+                line-height: 1.6;
+                color: var(--jet);
+                max-width: 100%;
+            }
+
+            .doc-header__audience {
+                margin-top: 16px;
+                padding-top: 16px;
+            }
+
+            .doc-header__audience-tag {
+                font-size: 10pt;
+                padding: 4px 12px;
+            }
+
+            .doc-header__badge {
+                font-size: 10pt;
+                padding: 5px 12px;
+            }
+
+            .doc-header__date {
+                font-size: 11pt;
+            }
+
+            /* ===== SECTIONS ===== */
+            .section {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 16px;
+                padding: 20px 24px;
+                border: 1px solid var(--gray-200);
+                border-radius: 8px;
+                box-shadow: none;
+                background: white;
+            }
+
+            .section h2 {
+                font-size: 14pt;
+                font-weight: 700;
+                margin-bottom: 14px;
+                padding-bottom: 10px;
+                letter-spacing: -0.01em;
+                color: var(--jet);
+                border-bottom: 2px solid var(--gray-100);
+            }
+
+            .section h2 .icon {
+                font-size: 14px;
+                line-height: 1;
+            }
+
+            .section h3 {
+                font-size: 12pt;
+                font-weight: 700;
+                margin: 16px 0 10px;
+                color: var(--jet);
+            }
+
+            .section h4 {
+                font-size: 11pt;
+                font-weight: 600;
+                margin: 12px 0 6px;
+                color: var(--jet);
+            }
+
+            /* ===== CARDS ===== */
+            .card {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                padding: 14px 16px;
+                border: 1px solid var(--gray-200);
+                border-radius: 6px;
+                background: var(--gray-50);
+            }
+
+            .card h4 {
+                font-size: 11pt;
+                font-weight: 600;
+                margin-bottom: 6px;
+                margin-top: 0;
+                color: var(--jet);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .card h4 .card-icon {
+                font-size: 16px;
+                line-height: 1;
+                flex-shrink: 0;
+            }
+
+            .card p {
+                font-size: 10.5pt;
+                line-height: 1.5;
+                margin-bottom: 0;
+            }
+
+            .card li {
+                font-size: 10.5pt;
+                line-height: 1.45;
+            }
+
+            .card ul {
+                margin-top: 6px;
+                margin-bottom: 0;
+            }
+
+            /* ===== STATISTICS ===== */
+            .stats {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                gap: 10px;
+                margin: 14px 0;
+            }
+
+            .stat {
+                padding: 12px 16px;
+                min-width: 100px;
+                border: 1px solid var(--gray-200);
+                border-radius: 6px;
+            }
+
+            .stat-value {
+                font-size: 15pt;
+                font-weight: 700;
+            }
+
+            .stat-label {
+                font-size: 9.5pt;
+                font-weight: 500;
+                margin-top: 2px;
+            }
+
+            /* ===== GRIDS ===== */
+            .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin: 12px 0;
+            }
+
+            .grid-3 {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 10px;
+                margin: 12px 0;
+            }
+
+            .grid-2, .grid-3 {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            /* ===== HIGHLIGHT BOXES ===== */
+            .highlight-box {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                padding: 14px 16px;
+                margin: 14px 0;
+                border-radius: 0 6px 6px 0;
+            }
+
+            .highlight-box p {
+                font-size: 11pt;
+                line-height: 1.5;
+            }
+
+            .highlight-box ul {
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
+
+            .highlight-box li {
+                font-size: 10.5pt;
+                line-height: 1.5;
+            }
+
+            /* ===== PROCESS STEPS ===== */
+            .process-steps {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .process-step {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 12px 16px;
+                margin-bottom: 10px;
+                background: var(--gray-50);
+                border-radius: 6px;
+                border-left: none;
+            }
+
+            .process-step::before {
+                min-width: 30px;
+                height: 30px;
+                font-size: 12pt;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+
+            .process-step-content {
+                flex: 1;
+            }
+
+            .process-step-content strong {
+                font-size: 11pt;
+                font-weight: 600;
+                margin-bottom: 3px;
+                display: block;
+                color: var(--jet);
+            }
+
+            .process-step-content p {
+                font-size: 10.5pt;
+                line-height: 1.5;
+                color: var(--jet);
+                margin: 0;
+            }
+
+            /* ===== TWO COLUMNS ===== */
+            .two-columns {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .two-columns > div {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            /* ===== TIMELINE ===== */
+            .timeline {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                padding-left: 1.75rem;
+                margin: 14px 0;
+            }
+
+            .timeline-item {
+                padding-bottom: 12px;
+            }
+
+            .timeline-item::before {
+                width: 12px;
+                height: 12px;
+            }
+
+            .timeline-item strong {
+                font-size: 11pt;
+            }
+
+            .timeline-item p {
+                font-size: 10.5pt;
+            }
+
+            /* ===== FOLDER TREE ===== */
+            .folder-tree {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                font-size: 7pt;
+                padding: 10px 12px;
+                line-height: 1.3;
+                border-radius: 6px;
+            }
+
+            .tree-section {
+                margin-bottom: 4px;
+                padding-bottom: 4px;
+            }
+
+            .tree-section:last-child {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            .tree-section-title {
+                font-size: 8pt;
+                font-weight: 600;
+                margin-bottom: 3px;
+                padding: 2px 6px;
+            }
+
+            .tree-list li {
+                padding: 1px 0 1px 0.4rem;
+                font-size: 7pt;
+            }
+
+            .tree-list ul {
+                margin: 1px 0;
+                padding-left: 1rem;
+            }
+
+            .tree-comment {
+                font-size: 7pt;
+                color: #9ca3af;
+                font-style: normal;
+            }
+
+            .tree-icon {
+                width: 1rem;
+                font-size: 8px;
+            }
+
+            .tree-note {
+                margin-top: 6px !important;
+                font-size: 7.5pt !important;
+                color: var(--gray-400);
+            }
+
+            .architecture-principles {
+                font-size: 9pt;
+                margin-bottom: 10px !important;
+                color: var(--jet);
+            }
+
+            /* ===== BADGES ===== */
+            .badge {
+                padding: 4px 10px;
+                font-size: 9.5pt;
+                font-weight: 500;
+                border-radius: 12px;
+            }
+
+            /* ===== PAGE BREAKS ===== */
+            h2, h3, h4 {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+
+            .section.page-break-before {
+                page-break-before: always;
+                break-before: page;
+                margin-top: 0;
+            }
+
+            /* ===== FOOTER ===== */
+            footer {
+                page-break-before: avoid;
+                page-break-inside: avoid;
+                font-size: 10pt;
+                padding: 16px;
+                margin-top: 20px;
+                color: var(--gray-500);
+            }
+
+            /* ===== TYPOGRAPHY ===== */
+            ul, ol {
+                padding-left: 20px;
+                margin: 8px 0;
+            }
+
+            li {
+                font-size: 10.5pt;
+                line-height: 1.55;
+                margin-bottom: 5px;
+            }
+
+            li strong {
+                font-weight: 600;
+            }
+
+            a {
+                color: var(--red);
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            p {
+                font-size: 11pt;
+                line-height: 1.55;
+                margin-bottom: 8px;
+            }
+
+            code {
+                font-size: 8pt;
+                padding: 2px 5px;
+                border-radius: 3px;
+            }
+
+            /* ===== ORPHAN/WIDOW CONTROL ===== */
+            p, li {
+                orphans: 3;
+                widows: 3;
+            }
+        }
+    </style>
+<!-- Code injected by Five-server -->
+  <script async="" data-id="five-server" data-file="/Users/alex/Desktop/projects/analitic/libs/ui-library-proposal.html" type="application/javascript" src="./UI-бібліотека — Пропозиція_files/fiveserver.js"></script>
+  <style>      
+      /* Injected by five-server */
+      /*[data-highlight="true"] {
+        border: 1px rgb(90,170,255) solid !important;
+        background-color: rgba(155,215,255,0.5);
+        animation: fadeOutHighlight 1s forwards 0.5s;
+      }
+      img[data-highlight="true"] {
+        filter: sepia(100%) hue-rotate(180deg) saturate(200%);
+        animation: fadeOutHighlightIMG 0.5s forwards 0.5s;
+      }*/
+      @keyframes fadeOutHighlight {
+        from {background-color: rgba(155,215,255,0.5);}
+        to {background-color: rgba(155,215,255,0);}
+      }      
+      @keyframes fadeOutHighlightIMG {
+        0% {filter: sepia(100%) hue-rotate(180deg) saturate(200%);}
+        33% {filter: sepia(66%) hue-rotate(180deg) saturate(100%);}
+        50% {filter: sepia(50%) hue-rotate(90deg) saturate(50%);}
+        66% {filter: sepia(33%) hue-rotate(0deg) saturate(100%);}
+        100% {filter: sepia(0%) hue-rotate(0deg) saturate(100%);}
+      }
+      @keyframes fiveserverInfoPopup {
+        0%   {top:-40px;}
+        15%  {top:4px;}
+        85%  {top:4px;}
+        100% {top:-40px;}
+      }
+      /*smaller*/
+      @media (max-width: 640px) {
+        #fiveserver-info-wrapper {
+          max-width: 98%;
+        }
+        #fiveserver-info {
+          border-radius: 0px;
+        }      
+      }
+
+      </style></head>
+<body>
+    <div class="container">
+        <!-- Header - NW-Front Style -->
+        <header class="doc-header">
+            <div class="doc-header__top">
+                <div class="doc-header__logo">
+                    <div class="doc-header__logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </div>
+                    <span class="doc-header__logo-text">Nova Workspace</span>
+                </div>
+                <div class="doc-header__meta">
+                    <span class="doc-header__badge">Пропозиція</span>
+                    <span class="doc-header__date">Січень 2026</span>
+                </div>
+            </div>
+            
+            <div class="doc-header__title-section">
+                <div class="doc-header__page-title">Технічна документація</div>
+                <h1 class="doc-header__page-subtitle">Єдина UI-бібліотека для проектів компанії</h1>
+                <p class="doc-header__description">
+                    Опис підходу до створення централізованої дизайн-системи, яка забезпечить уніфікований користувацький досвід, зменшить розбіжності між проектами та скоротить час розробки нового функціоналу.
+                </p>
+            </div>
+
+            <div class="doc-header__audience">
+                <span class="doc-header__audience-label">Цільова аудиторія:</span>
+                <div class="doc-header__audience-tags">
+                    <span class="doc-header__audience-tag">Технічні ліди</span>
+                    <span class="doc-header__audience-tag">Дизайнери</span>
+                    <span class="doc-header__audience-tag">Команди розробки</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Мета документа -->
+        <section class="section">
+            <h2>
+                <span class="icon">📋</span>
+                Мета та ключова потреба
+            </h2>
+            
+            <p>Створення єдиної UI-бібліотеки для забезпечення уніфікованого користувацького досвіду, зменшення розбіжностей між проектами та скорочення часу розробки нового функціоналу.</p>
+
+            <h3>Поточні проблеми</h3>
+            <ul>
+                <li><strong>Дублювання рішень</strong> — кожен проект реалізує власний підхід до UI-компонентів і стилів</li>
+                <li><strong>Складність підтримки</strong> — відсутність єдиних стандартів між проектами</li>
+                <li><strong>Відмінності в UX</strong> — різний досвід користувачів між проектами</li>
+                <li><strong>Втрачені можливості</strong> — складні рішення (авторизація, підписання, анкетування, управління токенами) не перевикористовуються</li>
+            </ul>
+
+            <div class="highlight-box success">
+                <p><strong>Рішення:</strong> Централізована бібліотека компонентів, яку можна масштабувати та підтримувати в довгостроковій перспективі. Дизайнери та розробники повинні мати змогу спиратися на готові рішення і на їх базі будувати нові фічі.</p>
+            </div>
+        </section>
+
+        <!-- Рекомендоване рішення -->
+        <section class="section">
+            <h2>
+                <span class="icon">✅</span>
+                Рекомендоване рішення: PrimeVue
+            </h2>
+
+            <p>
+                <a href="https://primevue.org/" target="_blank">primevue.org</a> • 
+                <a href="https://www.figma.com/design/JRSFCni27PU4TrqOjoWeOA" target="_blank">Figma UI Kit</a>
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">224K+</div>
+                    <div class="stat-label">завантажень/тиждень</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">13.9K</div>
+                    <div class="stat-label">GitHub stars</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">80+</div>
+                    <div class="stat-label">компонентів</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">17+</div>
+                    <div class="stat-label">років PrimeTek</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">400M+</div>
+                    <div class="stat-label">загальних завантажень</div>
+                </div>
+            </div>
+
+            <h3>Причини вибору</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4><span class="card-icon">🎨</span> Повний контроль стилів</h4>
+                    <p>Режим <code>unstyled: true</code> + PassThrough API для повної кастомізації без нав'язаних CSS-рішень</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">📐</span> Figma UI Kit</h4>
+                    <p>Готовий дизайн-файл з компонентами бібліотеки для швидкої адаптації дизайн-системи</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">📊</span> Потужні таблиці</h4>
+                    <p>Фільтрація, сортування, пагінація, редагування, контекстні меню, Virtual Scroll, серверні дані</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">📝</span> Форми та валідація</h4>
+                    <p>Вбудовані механізми валідації, маски, Select з Virtual Scroll та Lazy Loading</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🔧</span> HTML-редактор</h4>
+                    <p>Базовий функціонал (потребує додаткового аналізу перед використанням)</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🏢</span> Стабільність</h4>
+                    <p>Розробляється компанією PrimeTek — це їхній основний продукт із прогнозованим розвитком</p>
+                </div>
+            </div>
+
+            <h3>Roadmap 2026</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem;">
+                <span class="badge outline">Розвиток HTML-редактора</span>
+                <span class="badge outline">PDF Viewer</span>
+                <span class="badge outline">File Manager</span>
+                <span class="badge outline">Event Calendar</span>
+                <span class="badge outline">Повний перехід на Composition API</span>
+                <span class="badge outline">Повна TypeScript-орієнтація</span>
+            </div>
+        </section>
+
+        <!-- Критерії вибору -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">🔍</span>
+                Критерії вибору базової бібліотеки
+            </h2>
+            
+            <div class="grid-2">
+                <div>
+                    <h4>⚙️ Технічні вимоги</h4>
+                    <ul>
+                        <li>Активна підтримка та стабільний розвиток</li>
+                        <li>Орієнтація на TypeScript</li>
+                        <li>Широкий набір готових компонентів</li>
+                        <li>Мінімальна залежність від жорстких стилів</li>
+                        <li>Якісна документація з прикладами</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1.25rem;">🌐 Екосистема</h4>
+                    <ul>
+                        <li>Ліцензія MIT або аналогічна</li>
+                        <li>Активна спільнота та регулярні оновлення</li>
+                        <li>Інтеграція з Vite/Nuxt</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>🎨 Дизайн-вимоги</h4>
+                    <ul>
+                        <li>Гнучкий оверрайд стилів і поведінки</li>
+                        <li>Сучасна система темізації</li>
+                        <li>Підтримка Dark/Light тем</li>
+                        <li>Відповідність дизайну компанії</li>
+                        <li>Наявність Figma UI Kit</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1.25rem;">📋 Перед прийняттям рішення</h4>
+                    <ul>
+                        <li>Проаналізувати доступні рішення, оцінити стабільність та roadmap</li>
+                        <li>Визначити проекти зі схожим дизайном</li>
+                        <li>Призначити лідів для супроводу бібліотеки</li>
+                        <li>Зіставити можливості з наявними дизайн-рішеннями</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Етапи впровадження -->
+        <section class="section">
+            <h2>
+                <span class="icon">🚀</span>
+                Етапи впровадження
+            </h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4><span class="card-icon">1️⃣</span> Вибір базової бібліотеки</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li>Аналіз ринку та оцінка стабільності</li>
+                        <li>Визначення проектів зі схожим дизайном</li>
+                        <li>Призначення відповідальних лідів</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">2️⃣</span> Уніфікація дизайну</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li>Створення спільного UI Kit</li>
+                        <li>Ознайомлення дизайнерів з бібліотекою</li>
+                        <li>Узгодження desktop/mobile версій</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">3️⃣</span> Розробка бібліотеки</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li>Напрацювання базових компонентів</li>
+                        <li>Тестування та документація</li>
+                        <li>Налаштування Storybook</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">4️⃣</span> Впровадження в проекти</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li>Поступова інтеграція в існуючі проекти</li>
+                        <li>Підтримка та оновлення</li>
+                        <li>Збір зворотного зв'язку</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box warning" style="margin-top: 16px;">
+                <p><strong>Терміни:</strong> ~6 місяців на базу + 6-12 місяців на впровадження в проекти</p>
+            </div>
+        </section>
+
+        <!-- Команда -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">👥</span>
+                Команда
+            </h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4><span class="card-icon">👨‍💻</span> Core Maintainers (2-3 особи)</h4>
+                    <p>Архітектурна цілісність, затвердження ключових рішень, прийняття або відхилення змін. Технічні ліди або представники ключових команд.</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🛠️</span> Команда підтримки</h4>
+                    <p>Тестування компонентів, напрацювання бази, модерація змін, супровід релізів, актуальність документації.</p>
+                </div>
+            </div>
+
+            <h3>Основна команда для створення бібліотеки</h3>
+            <div class="highlight-box info">
+                <p><strong>Пропозиція:</strong> Зробити основною командою — <strong>novaworkspace</strong>, оскільки проект якраз знаходиться на етапі універсалізації дизайнів та уніфікації компонентів. Команда вже займається створенням універсальних компонентів для швидкої подачі фічей (поки в рамках проекту novaworkspace).</p>
+            </div>
+
+            <h4>Команда зможе виконати наступні кроки</h4>
+            <div class="grid-3" style="margin-top: 12px;">
+                <div class="card">
+                    <h4><span class="card-icon">1️⃣</span> Репозиторій</h4>
+                    <p>Створити окремий репозиторій та базу для бібліотеки</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">2️⃣</span> Компоненти</h4>
+                    <p>Напрацювати та відтестувати всі основні необхідні компоненти згідно нового уніфікованого дизайну</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">3️⃣</span> Підтримка</h4>
+                    <p>Швидко та актуально за потреби вносити необхідні зміни</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Організація процесів -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">📋</span>
+                Організація процесів
+            </h2>
+
+            <p>Для ефективної крос-командної розробки необхідно створити наступні ресурси:</p>
+
+            <div class="grid-2" style="margin-top: 16px;">
+                <div class="card">
+                    <h4><span class="card-icon">📁</span> Репозиторій та документація</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li><strong>GitLab репозиторій</strong> — основне сховище коду</li>
+                        <li><strong>README.md</strong> — опис проекту та швидкий старт</li>
+                        <li><strong>CONTRIBUTING.md</strong> — правила внесення змін</li>
+                        <li><strong>CHANGELOG.md</strong> — історія змін по версіях</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">📖</span> Storybook</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li><strong>Живі приклади</strong> — демонстрація компонентів</li>
+                        <li><strong>API документація</strong> — props, events, slots</li>
+                        <li><strong>Design tokens</strong> — кольори, шрифти, відступи</li>
+                        <li><strong>Guidelines</strong> — рекомендації з використання</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">💬</span> Комунікація</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li><strong>Slack/Teams канал</strong> — обговорення питань</li>
+                        <li><strong>Регулярні синки</strong> — зустрічі між командами</li>
+                        <li><strong>RFC процес</strong> — для великих змін</li>
+                        <li><strong>Issue tracker</strong> — баги та фіч-реквести</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🔧</span> CI/CD та якість</h4>
+                    <ul style="margin-top: 8px; padding-left: 16px;">
+                        <li><strong>Автоматичні тести</strong> — unit, integration</li>
+                        <li><strong>Лінтери</strong> — ESLint, Stylelint, Prettier</li>
+                        <li><strong>Semantic Versioning</strong> — MAJOR.MINOR.PATCH</li>
+                        <li><strong>NPM пакет</strong> — публікація бібліотеки</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Процес внесення коду -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">⚙️</span>
+                Процес внесення коду
+            </h2>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <strong>Узгодження</strong>
+                        <p>Дизайн та функціонал з лідами, дизайнерами та менеджерами проектів</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <strong>Розробка</strong>
+                        <p>Реалізація + тести + документація</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <strong>Merge Request</strong>
+                        <p>Створення MR з описом змін</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <strong>Code Review</strong>
+                        <p>Перегляд та approval від maintainers</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <strong>Merge &amp; Release</strong>
+                        <p>Додавання до бібліотеки та публікація</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div>
+                    <h4>Контроль якості</h4>
+                    <ul>
+                        <li>Регулярний перегляд API компонентів</li>
+                        <li>Мінімізація breaking changes</li>
+                        <li>Колегіальні архітектурні рішення</li>
+                        <li>Еволюційний розвиток бібліотеки</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Правила для контриб'юторів</h4>
+                    <ul>
+                        <li>Дотримання кодстайлу проекту</li>
+                        <li>Обов'язкові тести для нових компонентів</li>
+                        <li>Оновлення Storybook та документації</li>
+                        <li>Опис змін у Merge Request</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Архітектура -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">🏗️</span>
+                Архітектура бібліотеки
+            </h2>
+
+            <h3>Структура проекту</h3>
+            <div class="folder-tree">
+                <!-- Docs Section -->
+                <div class="tree-section">
+                    <div class="tree-section-title">
+                        <span class="tree-icon">📚</span> docs/ — документація та правила
+                    </div>
+                    <ul class="tree-list">
+                        <li><span class="file-name"><span class="tree-icon">📄</span> architecture.md</span> <span class="tree-comment">опис архітектури</span></li>
+                        <li><span class="file-name"><span class="tree-icon">📄</span> coding-standards.md</span> <span class="tree-comment">стандарти коду</span></li>
+                        <li><span class="file-name"><span class="tree-icon">📄</span> component-guidelines.md</span> <span class="tree-comment">правила створення компонентів</span></li>
+                    </ul>
+                </div>
+
+                <!-- Components Section -->
+                <div class="tree-section">
+                    <div class="tree-section-title">
+                        <span class="tree-icon">📦</span> components/ — основні UI-компоненти
+                    </div>
+                    <ul class="tree-list">
+                        <li>
+                            <span class="folder-name"><span class="tree-icon">📁</span> Button/</span>
+                            <ul>
+                                <li>
+                                    <span class="folder-name"><span class="tree-icon">📁</span> __spec__/</span>
+                                    <span class="tree-comment">тести, моки, stories</span>
+                                    <ul>
+                                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> Button.spec.ts</span></li>
+                                        <li><span class="file-name"><span class="tree-icon">📄</span> Button.stories.ts</span></li>
+                                        <li><span class="file-name"><span class="tree-icon">📄</span> mocks.ts</span></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span class="folder-name"><span class="tree-icon">📁</span> components/</span>
+                                    <span class="tree-comment">суб-компоненти</span>
+                                    <ul>
+                                        <li><span class="file-name vue"><span class="tree-icon">💚</span> ButtonIcon.vue</span></li>
+                                        <li><span class="file-name vue"><span class="tree-icon">💚</span> ButtonLoader.vue</span></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span class="folder-name"><span class="tree-icon">📁</span> composables/</span>
+                                    <ul>
+                                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> useButton.ts</span></li>
+                                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> index.ts</span></li>
+                                    </ul>
+                                </li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> types/</span></li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> constants/</span></li>
+                                <li><span class="file-name vue"><span class="tree-icon">💚</span> Button.vue</span> <span class="tree-comment">головний файл</span></li>
+                                <li><span class="file-name ts"><span class="tree-icon">🔷</span> index.ts</span></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Composables Section -->
+                <div class="tree-section">
+                    <div class="tree-section-title">
+                        <span class="tree-icon">🔧</span> composables/ — загальні функції для перевикористання
+                    </div>
+                    <ul class="tree-list">
+                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> useBreakpoints.ts</span> <span class="tree-comment">хук для визначення екрану</span></li>
+                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> useTheme.ts</span></li>
+                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> useValidation.ts</span></li>
+                        <li><span class="file-name ts"><span class="tree-icon">🔷</span> index.ts</span></li>
+                    </ul>
+                </div>
+
+                <!-- Modules Section -->
+                <div class="tree-section">
+                    <div class="tree-section-title">
+                        <span class="tree-icon">📚</span> modules/ — комплексний функціонал для декількох проектів
+                    </div>
+                    <ul class="tree-list">
+                        <li>
+                            <span class="folder-name"><span class="tree-icon">📁</span> signing/</span>
+                            <span class="tree-comment">модуль підписання документів</span>
+                            <ul>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> __spec__/</span></li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> components/</span></li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> composables/</span></li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> constants/</span></li>
+                                <li><span class="folder-name"><span class="tree-icon">📁</span> types/</span></li>
+                                <li><span class="file-name ts"><span class="tree-icon">🔷</span> index.ts</span> <span class="tree-comment">експорт модуля</span></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="folder-name"><span class="tree-icon">📁</span> questionnaire/</span>
+                            <span class="tree-comment">модуль анкетування</span>
+                        </li>
+                        <li>
+                            <span class="folder-name"><span class="tree-icon">📁</span> axios/</span>
+                            <span class="tree-comment">middlewares, налаштування HTTP-клієнта</span>
+                        </li>
+                        <li>
+                            <span class="folder-name"><span class="tree-icon">📁</span> auth/</span>
+                            <span class="tree-comment">авторизація, управління токенами</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Основні принципи архітектури -->
+        <section class="section">
+            <h2>
+                <span class="icon">⚙️</span>
+                Основні принципи архітектури
+            </h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4><span class="card-icon">🧩</span> Composition-based</h4>
+                    <p>Компоненти будуються на базі Vue 3 Composition API для максимальної гнучкості та перевикористання логіки</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🔷</span> TypeScript</h4>
+                    <p>Строга типізація для безпеки коду, автодоповнення в IDE та зменшення помилок</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">🔧</span> Composables</h4>
+                    <p>Відокремлена бізнес-логіка у перевикористовувані функції (hooks) для чистоти компонентів</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">📦</span> Modular structure</h4>
+                    <p>Модульна структура дозволяє імпортувати лише необхідні компоненти (tree-shaking)</p>
+                </div>
+            </div>
+
+            <div class="highlight-box info" style="margin-top: 16px;">
+                <p><strong>Примітка:</strong> Повну структуру та детальні гайдлайни буде розроблено після затвердження проекту.</p>
+            </div>
+        </section>
+
+        <!-- Висновок -->
+        <section class="section page-break-before">
+            <h2>
+                <span class="icon">📌</span>
+                Висновок
+            </h2>
+            
+            <div class="highlight-box success">
+                <p><strong>PrimeVue</strong> відповідає ключовим технічним та дизайн-вимогам і може слугувати надійною основою для створення єдиної UI-бібліотеки компанії з перспективою довгострокового розвитку.</p>
+            </div>
+
+            <h3>Наступні кроки команди novaworkspace</h3>
+            <div class="grid-3">
+                <div class="card">
+                    <h4><span class="card-icon">1️⃣</span> Репозиторій</h4>
+                    <p>Створити окремий репозиторій та базу</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">2️⃣</span> Компоненти</h4>
+                    <p>Напрацювати та відтестувати основні компоненти згідно нового дизайну</p>
+                </div>
+                <div class="card">
+                    <h4><span class="card-icon">3️⃣</span> Підтримка</h4>
+                    <p>Забезпечити швидке та актуальне внесення необхідних змін</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Документ підготовлено для технічних лідерів, дизайнерів та команд розробки
+        </footer>
+    </div>
+
+
+</body></html>
